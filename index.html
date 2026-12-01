@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#F4EFE4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200..500;1,9..144,300&family=Hanken+Grotesk:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wdth,wght,SOFT,WONK@0,9..144,75..125,200..500,0..100,0..1;1,9..144,75..125,300,0..100,0..1&family=Hanken+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bone:#F4EFE4; --oat:#E7DBC6; --shell:#FBF8F1;
@@ -88,7 +88,7 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 @media(max-width:430px){.btn{font-size:.715rem;letter-spacing:.08em;padding:1.05rem 1.1rem}.btn svg{width:13px;height:13px}}
 
 /* ---- header ---- */
-.head{position:sticky;top:0;z-index:60;background:rgba(244,239,228,.93);
+.head{position:sticky;top:0;z-index:60;background:rgba(244,239,228,.88);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--hair)}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:1rem;
   padding-top:.7rem;padding-bottom:.7rem}
@@ -129,17 +129,11 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
   .hero{padding-bottom:clamp(1.4rem,3vw,2.2rem)}
 }
 
-/* ---- ticker band ---- */
+/* ---- credibility band ---- */
 .strip{background:#241C14;overflow:hidden;position:relative}
-.tick-wrap{display:flex;width:max-content;will-change:transform;
-  animation:ticker 26s linear infinite}
-@keyframes ticker{to{transform:translateX(-50%)}}
-.tick-set{display:flex;align-items:center;gap:0;flex-shrink:0}
-.tick-item{display:flex;align-items:baseline;gap:.5rem;padding:1.05rem 1.6rem;white-space:nowrap}
-.tick-item b{font-family:var(--disp);font-weight:400;font-size:clamp(1.2rem,1rem + .8vw,1.5rem);
-  color:rgba(240,232,218,.92);letter-spacing:.02em}
-.tick-item span{font-size:.82rem;color:rgba(240,232,218,.55);letter-spacing:.03em}
-.tick-dot{color:rgba(240,232,218,.35);font-size:.6rem;padding:0 .2rem}
+.strip-static{text-align:center;padding:1rem var(--pad);font-family:var(--disp);font-weight:400;
+  font-size:clamp(.88rem,.78rem + .5vw,1.25rem);color:rgba(240,232,218,.92);letter-spacing:.03em;
+  word-spacing:.3em;line-height:1.6}
 
 /* ---- editorial split ---- */
 .split{display:grid;gap:clamp(1.4rem,3.8vw,2.2rem);align-items:center}
@@ -155,6 +149,10 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 .fig img{width:100%;object-fit:cover;border-radius:10px}
 .fig figcaption{font-size:.83rem;letter-spacing:.01em;color:var(--soft);margin-top:.7rem}
 .r-45 img{aspect-ratio:4/5}
+.ghid-fig img{aspect-ratio:auto;object-fit:contain;max-height:min(64vh,480px)}
+.ghid-badge{display:inline-block;font-family:var(--disp);font-size:.95rem;font-weight:500;
+  color:var(--gold);letter-spacing:.04em;margin-bottom:.6rem}
+@media(min-width:48em){.ghid-split>.fig{order:2}}
 .r-32 img{aspect-ratio:3/2}
 .r-11 img{aspect-ratio:1/1}
 
@@ -294,18 +292,18 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 .bens .b-more-in{padding:0 0 1.25rem 2.5rem;color:var(--soft);font-size:.97rem;max-width:44em}
 .bens .b-more-in p{margin-bottom:.65rem}
 
-/* ---- services: horizontal scroll on mobile, 4-col grid on desktop ---- */
-.svcs{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:1rem;
-  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
-  margin-top:1.8rem;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);padding-bottom:.3rem}
-.svcs::-webkit-scrollbar{display:none}
-.svcs article{scroll-snap-align:center;min-width:0}
-.svcs article>img{width:100%;aspect-ratio:4/5;object-fit:cover;margin-bottom:.85rem;border-radius:10px}
-.svcs h3{font-size:1.12rem;margin-bottom:.35rem;font-weight:500;letter-spacing:.04em}
-.svcs p{color:var(--ink);font-size:.95rem;line-height:1.55;margin:0}
+/* ---- services: stacked on mobile, 4-col grid on desktop ---- */
+.svcs{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:1.8rem}
+.svcs article{display:grid;grid-template-columns:5.5rem 1fr;gap:.9rem;align-items:center}
+.svcs article>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
+.svcs .svc-txt{min-width:0}
+.svcs h3{font-size:1.02rem;margin-bottom:.2rem;font-weight:500;letter-spacing:.04em}
+.svcs p{color:var(--ink);font-size:.88rem;line-height:1.48;margin:0}
 @media(min-width:760px){
-  .svcs{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);grid-auto-columns:auto;
-    overflow:visible;margin-inline:0;padding-inline:0;gap:1.5rem}
+  .svcs{grid-template-columns:repeat(4,1fr);gap:1.5rem}
+  .svcs article{display:block;grid-template-columns:none}
+  .svcs article>img{aspect-ratio:4/5;margin-bottom:.85rem}
+  .svcs h3{font-size:1.12rem}
   .svcs p{font-size:1rem}
 }
 
@@ -351,19 +349,15 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 @media(min-width:760px){.faq .a-in{padding-left:2.4rem}}
 
 /* ---- salon / map ---- */
-.map-frame{width:100%;aspect-ratio:4/3;border:1px solid var(--line);background:var(--oat)}
-@media(min-width:900px){.map-frame{aspect-ratio:16/10}}
+.map-frame{width:100%;aspect-ratio:16/10;border:1px solid var(--line);background:var(--oat)}
+@media(max-width:480px){.map-frame{aspect-ratio:1/1}}
 
 /* ---- gallery ---- */
-.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:72%;gap:1rem;
-  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
-  margin-top:1.8rem;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);padding-bottom:.3rem}
-.gallery::-webkit-scrollbar{display:none}
-.gallery figure{margin:0;scroll-snap-align:center}
+.gallery{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.8rem}
+.gallery figure{margin:0}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 @media(min-width:760px){
-  .gallery{grid-auto-flow:row;grid-template-columns:1fr 1fr 1fr;grid-auto-columns:auto;
-    overflow:visible;margin-inline:0;padding-inline:0;gap:1.2rem;align-items:center}
+  .gallery{grid-template-columns:1fr 1fr 1fr;gap:1.2rem;align-items:center}
   .gallery figure:nth-child(2) img{aspect-ratio:1/1}
 }
 
@@ -390,6 +384,16 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
   background-repeat:repeat-x;background-position:0 100%;background-size:100% .35em;
   padding-bottom:.2em}
 .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* ---- mobile refinements ---- */
+@media(max-width:899px){
+  .split .fig.r-45 img{aspect-ratio:3/4;max-height:420px;width:100%;object-position:center 20%}
+  .ba{aspect-ratio:3/4}
+}
+@media(max-width:480px){
+  .ba{aspect-ratio:4/5}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+}
 </style>
 </head>
 <body>
@@ -414,13 +418,12 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 <section class="hero" id="promisiune">
   <div class="wrap hero-g">
     <div>
-      <h1>O culoare care te pune în valoare, cu grijă și blândețe pentru părul și scalpul tău.</h1>
+      <h1>O culoare care te pune în valoare, cu grijă și blândețe pentru părul și scalpul tău</h1>
       <p class="lead">Sunt Alina Cotta, hairstylist cu peste 15 ani experiență. Folosesc formule profesionale fără amoniac și aleg tehnicile de colorare în funcție de nevoile părului și de stilul tău de viață.</p>
       <div class="cta">
         <a class="btn" href="https://wa.me/40752244255?text=Bun%C4%83%2C%20Alina!%20A%C8%99%20dori%20s%C4%83%20stabilim%20o%20consulta%C8%9Bie%20ini%C8%9Bial%C4%83%20gratuit%C4%83." target="_blank" rel="noopener">Solicită consultația gratuită<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
 
-      <p class="hero-sig"><span></span>Tel. programări 0752 244 255</p>
     </div>
     <figure class="hero-fig">
       <img src="img/hero-alina-full.jpg" width="768" height="1203" alt="Alina Cotta, fondatoare și hairstylist, în salonul ei din București, alături de produsele NATULIQUE" fetchpriority="high" decoding="async">
@@ -430,19 +433,8 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 
 <!-- 2 — CREDIBILITY BAND (static) -->
 <section class="strip" aria-label="Repere">
-  <div class="tick-wrap">
-    <div class="tick-set">
-      <span class="tick-dot">•</span><div class="tick-item"><b>15 ani</b><span>experiență</span></div>
-      <span class="tick-dot">•</span><div class="tick-item"><b>Fără amoniac</b><span>colorare organică</span></div>
-      <span class="tick-dot">•</span><div class="tick-item"><b>Fără miros</b><span>chimic înțepător</span></div>
-      <span class="tick-dot">•</span><div class="tick-item"><b>1 la 1</b><span>atenție dedicată</span></div>
-    </div>
-    <div class="tick-set" aria-hidden="true">
-      <span class="tick-dot">•</span><div class="tick-item"><b>15 ani</b><span>experiență</span></div>
-      <span class="tick-dot">•</span><div class="tick-item"><b>Fără amoniac</b><span>colorare organică</span></div>
-      <span class="tick-dot">•</span><div class="tick-item"><b>Fără miros</b><span>chimic înțepător</span></div>
-      <span class="tick-dot">•</span><div class="tick-item"><b>1 la 1</b><span>atenție dedicată</span></div>
-    </div>
+  <div class="strip-static">
+    Peste 15 ani de experiență &ensp;·&ensp; Colorare profesională fără amoniac &ensp;·&ensp; Consultanță personalizată
   </div>
 </section>
 
@@ -476,7 +468,7 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 <section class="sec bg-dbrown" id="rezultate">
   <div class="wrap">
     <div class="rv" style="max-width:44rem">
-      <h2>Fiecare rezultat este unic. La fel cum ești și tu.</h2>
+      <h2>Fiecare rezultat este unic. La fel cum ești și tu</h2>
       <div class="copy" style="margin-top:1rem">
         <p>O culoare frumoasă trebuie să se potrivească femeii care o poartă: trăsăturilor ei, personalității și felului în care își aranjează părul în fiecare zi.</p>
       </div>
@@ -490,7 +482,42 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
   </div>
 </section>
 
-<!-- 5 — POVESTEA ALINEI -->
+<!-- 5 — SERVICII -->
+<section class="sec" id="servicii">
+  <div class="wrap">
+    <div class="rv" style="max-width:40rem">
+      <h2>Ce putem alege pentru părul tău?</h2>
+      <p class="lead" style="margin-top:1rem">Alegem serviciile în funcție de dorințele tale, istoricul colorărilor și starea actuală a părului.</p>
+    </div>
+    <div class="svcs rv">
+      <article>
+        <img src="img/colorare-organica.jpg" width="1200" height="900" alt="Colorare organică — fără amoniac" loading="lazy" decoding="async">
+        <div class="svc-txt"><h3>Colorare organică</h3>
+        <p>Colorare permanentă fără amoniac, cu ingrediente de origine naturală și organică certificată.</p></div>
+      </article>
+      <article>
+        <img src="img/balayage.jpg" width="900" height="1200" alt="Balayage și nuanțare" loading="lazy" decoding="async">
+        <div class="svc-txt"><h3>Balayage și nuanțare</h3>
+        <p>Reflexii luminoase, profunzime și nuanțe care îți pun în valoare frumusețea naturală.</p></div>
+      </article>
+      <article>
+        <img src="img/schimbare-nuanta.jpg" width="900" height="1200" alt="Schimbări de nuanță" loading="lazy" decoding="async">
+        <div class="svc-txt"><h3>Schimbări de nuanță</h3>
+        <p>Îți explicăm de la început ce este posibil și în câte etape ajungem la culoarea dorită.</p></div>
+      </article>
+      <article>
+        <img src="img/acoperire-fire-albe.jpg" width="755" height="1200" alt="Acoperirea firelor albe — culoare uniformă" loading="lazy" decoding="async">
+        <div class="svc-txt"><h3>Acoperirea firelor albe</h3>
+        <p>Culoare uniformă și de durată, cu o tehnică aleasă în funcție de starea părului tău.</p></div>
+      </article>
+    </div>
+    <div class="cta cta-center rv">
+      <a class="btn" href="https://wa.me/40752244255?text=Bun%C4%83%2C%20Alina!%20A%C8%99%20dori%20s%C4%83%20stabilim%20o%20consulta%C8%9Bie%20ini%C8%9Bial%C4%83%20gratuit%C4%83." target="_blank" rel="noopener">Solicită consultația gratuită<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 6 — POVESTEA ALINEI -->
 <section class="sec has-motif" id="poveste">
   <svg class="motif motif-l" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M100 8c22 34 22 68 0 102-22-34-22-68 0-102z"/><path d="M100 110v82"/><path d="M100 132c-16-18-38-24-58-18 6 20 26 32 46 28"/><path d="M100 162c16-18 38-24 58-18-6 20-26 32-46 28"/><circle cx="100" cy="58" r="13"/></svg>
   <div class="wrap split split-5-7 rv" style="align-items:center">
@@ -498,7 +525,7 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
       <img src="img/alina-portret.jpg" width="800" height="1200" alt="Alina Cotta — hairstylist specializată în colorare organică" loading="lazy" decoding="async">
     </figure>
     <div>
-      <h2>Sunt Alina. Grija pentru păr are și o poveste personală.</h2>
+      <h2>Sunt Alina. Grija pentru păr are și o poveste personală</h2>
       <div class="copy" style="margin-top:1rem">
         <p>De peste 15 ani, ajut femeile să găsească o culoare în care să se regăsească. Însă propria experiență mi-a schimbat felul în care privesc produsele cu care lucrez.</p>
         <p>După ani de lucru în salon, am trecut prin probleme respiratorii care au necesitat îngrijire medicală și o intervenție chirurgicală. Atunci am început să caut alternative și am ales colorarea profesională fără amoniac, cu care lucrez de peste 10 ani.</p>
@@ -512,7 +539,7 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
   </div>
 </section>
 
-<!-- 6 — DE CE COLORAREA FĂRĂ AMONIAC -->
+<!-- 7 — DE CE COLORAREA FĂRĂ AMONIAC -->
 <section class="sec bg-shell" id="organic">
   <div class="wrap split split-5-7 rv" style="align-items:center">
     <figure class="fig vid" style="margin:0">
@@ -541,41 +568,6 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
   </div>
 </section>
 
-<!-- 7 — SERVICII -->
-<section class="sec" id="servicii">
-  <div class="wrap">
-    <div class="rv" style="max-width:40rem">
-      <h2>Ce putem alege pentru părul tău?</h2>
-      <p class="lead" style="margin-top:1rem">Alegem serviciile în funcție de dorințele tale, istoricul colorărilor și starea actuală a părului.</p>
-    </div>
-    <div class="svcs rv">
-      <article>
-        <img src="img/colorare-organica.jpg" width="1200" height="900" alt="Colorare organică — fără amoniac" loading="lazy" decoding="async">
-        <h3>Colorare organică</h3>
-        <p>Colorare permanentă fără amoniac, cu ingrediente de origine naturală și organică certificată.</p>
-      </article>
-      <article>
-        <img src="img/balayage.jpg" width="900" height="1200" alt="Balayage și nuanțare" loading="lazy" decoding="async">
-        <h3>Balayage și nuanțare</h3>
-        <p>Reflexii luminoase, profunzime și nuanțe care îți pun în valoare frumusețea naturală.</p>
-      </article>
-      <article>
-        <img src="img/schimbare-nuanta.jpg" width="900" height="1200" alt="Schimbări de nuanță" loading="lazy" decoding="async">
-        <h3>Schimbări de nuanță</h3>
-        <p>Îți explicăm de la început ce este posibil și în câte etape ajungem la culoarea dorită.</p>
-      </article>
-      <article>
-        <img src="img/acoperire-fire-albe.jpg" width="755" height="1200" alt="Acoperirea firelor albe — culoare uniformă" loading="lazy" decoding="async">
-        <h3>Acoperirea firelor albe</h3>
-        <p>Culoare uniformă și de durată, cu o tehnică aleasă în funcție de starea părului tău.</p>
-      </article>
-    </div>
-    <div class="cta cta-center rv">
-      <a class="btn" href="https://wa.me/40752244255?text=Bun%C4%83%2C%20Alina!%20A%C8%99%20dori%20s%C4%83%20stabilim%20o%20consulta%C8%9Bie%20ini%C8%9Bial%C4%83%20gratuit%C4%83." target="_blank" rel="noopener">Solicită consultația gratuită<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
-    </div>
-  </div>
-</section>
-
 <!-- 8 — AICI, TU EȘTI PE PRIMUL LOC -->
 <section class="sec bg-shell" id="atentie">
   <div class="wrap split split-5-7 flip rv" style="align-items:center">
@@ -583,11 +575,11 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
       <img src="img/alina-consultatie.jpg" width="720" height="960" alt="Alina Cotta în salon cu o clientă, alegând nuanța din paleta NATULIQUE" loading="lazy" decoding="async">
     </figure>
     <div>
-      <h2>Aici, tu ești pe primul loc.</h2>
+      <h2>Aici, tu ești pe primul loc</h2>
       <div class="copy" style="margin-top:1rem">
         <p>Îmi poți spune ce îți dorești și ce te preocupă, iar eu îți explic recomandările și acord fiecărei etape atenția necesară.</p>
         <p>Pentru mine, personalizarea înseamnă să țin cont și de viața ta de dincolo de salon: cum îți porți părul, cât timp dedici coafatului și cât de des îți dorești să revii pentru întreținere.</p>
-        <p>Lucrez cu o singură clientă pe rând, astfel încât, pe durata programării, timpul și atenția mea îți sunt dedicate.</p>
+        <p>Pe durata programării, timpul și atenția mea îți sunt dedicate, astfel încât să te simți ascultată, înțeleasă și să găsim împreună cea mai potrivită culoare și plan personalizat pentru tine.</p>
       </div>
       <div class="cta">
         <a class="btn" href="https://wa.me/40752244255?text=Bun%C4%83%2C%20Alina!%20A%C8%99%20dori%20s%C4%83%20stabilim%20o%20consulta%C8%9Bie%20ini%C8%9Bial%C4%83%20gratuit%C4%83." target="_blank" rel="noopener">Solicită consultația gratuită<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
@@ -599,21 +591,22 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 <!-- 9 — GHID ÎNGRIJIRE PĂR -->
 <section class="sec has-motif" id="ghid">
   <svg class="motif motif-r" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M100 8c22 34 22 68 0 102-22-34-22-68 0-102z"/><path d="M100 110v82"/><path d="M100 132c-16-18-38-24-58-18 6 20 26 32 46 28"/><path d="M100 162c16-18 38-24 58-18-6 20-26 32-46 28"/><circle cx="100" cy="58" r="13"/></svg>
-  <div class="wrap split split-5-7 rv" style="align-items:center">
-    <figure class="fig r-45">
-      <img src="img/ghid-coperta.png" width="724" height="1026" alt="Copertă ghid: Părul tău frumos începe la salon, se păstrează acasă — Alina Cotta" loading="lazy" decoding="async" style="border-radius:10px;box-shadow:0 4px 20px rgba(74,55,40,.15)">
-    </figure>
+  <div class="wrap split split-5-7 ghid-split rv" style="align-items:center">
     <div>
+      <p class="ghid-badge">Ghid gratuit pentru fiecare clientă</p>
       <h2>Părul tău merită să își păstreze frumusețea și după vizita la salon</h2>
       <div class="copy" style="margin-top:1rem">
         <p>Pentru mine este important cum arată părul tău când pleci de la salon, dar și cum îl îngrijești după prima spălare acasă. De aceea, în timpul pe care îl petrecem împreună la salon, îți recomand produsele potrivite părului tău și îți arăt cum să le folosești, astfel încât să te bucuri de un păr îngrijit, strălucitor și ușor de aranjat și acasă.</p>
-        <p>În plus, fiecare clientă primește gratuit Ghidul „Părul tău frumos începe la salon. Se păstrează acasă." Am adunat în el pași practici pentru spălare, alegerea produselor, protecția la căldură și o rutină simplă, pe care să o poți urma zi de zi.</p>
+        <p><strong style="font-weight:600">În plus, fiecare clientă primește gratuit Ghidul „Părul tău frumos începe la salon. Se păstrează acasă."</strong> Am adunat în el pași practici pentru spălare, alegerea produselor, protecția la căldură și o rutină simplă, pe care să o poți urma zi de zi.</p>
         <p>Pentru ca, atunci când ajungi acasă, să știi cum să continui grija începută împreună la salon.</p>
       </div>
       <div class="cta">
         <a class="btn" href="https://wa.me/40752244255?text=Bun%C4%83%2C%20Alina!%20A%C8%99%20dori%20s%C4%83%20stabilim%20o%20consulta%C8%9Bie%20ini%C8%9Bial%C4%83%20gratuit%C4%83." target="_blank" rel="noopener">Solicită consultația gratuită<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
+    <figure class="fig ghid-fig">
+      <img src="img/ghid-coperta.png" width="724" height="1026" alt="Copertă ghid: Părul tău frumos începe la salon, se păstrează acasă — Alina Cotta" loading="lazy" decoding="async" style="border-radius:10px;box-shadow:0 4px 20px rgba(74,55,40,.15)">
+    </figure>
   </div>
 </section>
 
@@ -661,6 +654,9 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
         <blockquote class="testi" aria-hidden="true"><p class="testi-q">"Merg la acest salon de peste 10 ani, iar Alina este cea care are grijă de părul meu de fiecare dată. Am ales colorarea cu vopseaua organică Natulique, iar rezultatul este mereu exact așa cum îmi doresc."</p><cite class="testi-name">Luminița Pleșoianu</cite></blockquote>
         <blockquote class="testi" aria-hidden="true"><p class="testi-q">"Un loc unde m-am simțit bine atât eu cât și părul meu. După șase ani în care am folosit henna, am descoperit vopseaua organică Natulique care pot spune că este minunată."</p><cite class="testi-name">Carmen Ciocan</cite></blockquote>
       </div>
+    </div>
+    <div class="cta cta-center rv">
+      <a class="btn" href="https://wa.me/40752244255?text=Bun%C4%83%2C%20Alina!%20A%C8%99%20dori%20s%C4%83%20stabilim%20o%20consulta%C8%9Bie%20ini%C8%9Bial%C4%83%20gratuit%C4%83." target="_blank" rel="noopener">Solicită consultația gratuită<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
@@ -735,7 +731,7 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
       <details>
         <summary><span class="qn">10</span><span class="qt">Cum îmi întrețin culoarea acasă?</span><span class="ic" aria-hidden="true"></span></summary>
         <div class="a"><div class="a-in">
-          <p>Îți ofer recomandări adaptate părului și nuanței alese, de la spălare și îngrijirea lungimilor până la protecția termică. În plus, fiecare clientă primește gratuit Ghidul „Părul tău frumos începe la salon. Se păstrează acasă." Am adunat în el pași practici pentru spălare, alegerea produselor, protecția la căldură și o rutină simplă, pe care să o poți urma zi de zi. Pentru ca, atunci când ajungi acasă, să știi cum să continui grija începută împreună la salon.</p>
+          <p>Îți ofer recomandări adaptate părului și nuanței alese, de la spălare și îngrijirea lungimilor până la protecția termică. <b>În plus, fiecare clientă primește gratuit Ghidul „Părul tău frumos începe la salon. Se păstrează acasă."</b> Am adunat în el pași practici pentru spălare, alegerea produselor, protecția la căldură și o rutină simplă, pe care să o poți urma zi de zi. Pentru ca, atunci când ajungi acasă, să știi cum să continui grija începută împreună la salon.</p>
         </div></div>
       </details>
       <details>
@@ -764,21 +760,22 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 
 <!-- 13 — ÎNCREDEREA ÎȚI STĂ BINE -->
 <section class="sec bg-dbrown" id="salon">
-  <div class="wrap split split-5-7 rv" style="align-items:center">
-    <div class="fig">
-      <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2848.5!2d26.0833!3d44.4567!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zU3RyLiBNxINyxINyZXN0aSAzNSwgYXAuIDIsIEJ1Y2hhcmVzdA!5e0!3m2!1sro!2sro!4v1700000000000" style="border:0;border-radius:10px" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-    </div>
-    <div>
-      <h2>Încrederea îți stă bine.</h2>
+  <div class="wrap">
+    <div class="rv" style="max-width:40rem">
+      <h2>Încrederea îți stă bine</h2>
       <p class="lead" style="margin-top:1rem">Hai să găsim împreună culoarea în care te regăsești. Povestește-mi ce îți dorești pentru părul tău și începem cu o consultație gratuită, dedicată ție.</p>
       <div class="cta">
         <a class="btn" href="https://wa.me/40752244255?text=Bun%C4%83%2C%20Alina!%20A%C8%99%20dori%20s%C4%83%20stabilim%20o%20consulta%C8%9Bie%20ini%C8%9Bial%C4%83%20gratuit%C4%83." target="_blank" rel="noopener">Solicită consultația gratuită<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
+      <p style="margin-top:.6rem;font-size:.85rem;color:rgba(240,232,218,.55)">Butonul deschide WhatsApp, unde îmi poți scrie și stabilim împreună ziua și ora consultației.</p>
       <div style="margin-top:1.3rem">
         <p class="addr-l">Unde mă găsești?</p>
         <p style="margin:0;color:rgba(240,232,218,.93)"><b>Alina Cotta Beauty Lounge</b></p>
         <p style="margin:0;color:rgba(240,232,218,.93)">Bd. Mărăști nr. 35, București</p>
       </div>
+    </div>
+    <div class="rv" style="margin-top:2rem">
+      <iframe class="map-frame" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1424.2!2d26.0768!3d44.4722!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x40b202010f83cb5b%3A0x5bb1b1e3789e6de1!2sBulevardul%20M%C4%83r%C4%83%C8%99ti%2035%2C%20Bucure%C8%99ti!5e0!3m2!1sro!2sro!4v1700000000000" style="border:0;border-radius:10px" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
     </div>
   </div>
 </section>
