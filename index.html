@@ -80,10 +80,11 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 .btn svg{width:13px;height:13px;flex:0 0 auto}
 .btn-line{background:transparent;color:#5C4A3A;border:1.5px solid #5C4A3A;box-shadow:none}
 .btn-line:hover{background:var(--espresso);color:var(--bone);border-color:var(--espresso)}
-.cta{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
-.cta .btn{width:100%}
+.cta{margin-top:1.6rem;display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;justify-content:center}
+.cta .btn{width:auto}
 .cta-center{justify-content:center}
 .cta-center .btn{margin-inline:auto}
+@media(min-width:900px){.cta{justify-content:flex-start}.cta-center{justify-content:center}}
 @media(min-width:620px){.cta .btn{width:auto;min-width:19rem}}
 @media(max-width:430px){.btn{font-size:.715rem;letter-spacing:.08em;padding:1.05rem 1.1rem}.btn svg{width:13px;height:13px}}
 
@@ -114,26 +115,30 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 }
 
 /* ---- hero ---- */
-.hero{padding-top:clamp(1.5rem,4vw,2.7rem);padding-bottom:0}
+.hero{padding-top:clamp(1.5rem,4vw,2.7rem);padding-bottom:clamp(1.5rem,4vw,2.2rem)}
 .hero-g{display:grid;gap:clamp(1.3rem,3.6vw,2.2rem)}
 .hero h1{margin-bottom:1rem}
 .hero-fig{position:relative;margin:0}
-.hero-fig img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:14px;box-shadow:0 2px 24px rgba(26,20,14,.07)}
+.hero-fig img{width:100%;aspect-ratio:auto;object-fit:cover;object-position:50% 22%;border-radius:14px;box-shadow:0 2px 24px rgba(26,20,14,.07)}
 .hero-sig{display:flex;align-items:flex-start;gap:.8rem;margin-top:1.5rem;
   font-size:.875rem;letter-spacing:.02em;color:var(--ink);line-height:1.5}
 .hero-sig span{width:2rem;height:1px;background:var(--gold);flex:0 0 auto;margin-top:.62em}
 .cta-note{font-size:.82rem;color:var(--soft);margin-top:.7rem;line-height:1.5}
 @media(min-width:900px){
   .hero-g{grid-template-columns:7fr 5fr;gap:clamp(2rem,4.5vw,3.6rem);align-items:center}
-  .hero-fig img{aspect-ratio:4/5;object-position:50% 25%}
+  .hero-fig img{aspect-ratio:auto;object-position:50% 25%}
   .hero{padding-bottom:clamp(1.4rem,3vw,2.2rem)}
 }
 
-/* ---- credibility band ---- */
+/* ---- credibility band (infinite ticker) ---- */
 .strip{background:#241C14;overflow:hidden;position:relative}
-.strip-static{text-align:center;padding:1rem var(--pad);font-family:var(--disp);font-weight:400;
-  font-size:clamp(.88rem,.78rem + .5vw,1.25rem);color:rgba(240,232,218,.92);letter-spacing:.03em;
-  word-spacing:.3em;line-height:1.6}
+.tick-wrap{display:flex;width:max-content;will-change:transform;
+  animation:ticker 30s linear infinite}
+@keyframes ticker{to{transform:translateX(-50%)}}
+.tick-set{display:flex;align-items:center;gap:0;flex-shrink:0}
+.tick-item{padding:1.05rem 1.6rem;white-space:nowrap;font-family:var(--disp);font-weight:400;
+  font-size:clamp(1rem,.85rem + .6vw,1.25rem);color:rgba(240,232,218,.92);letter-spacing:.03em}
+.tick-dot{color:rgba(240,232,218,.35);font-size:.6rem;padding:0 .2rem}
 
 /* ---- editorial split ---- */
 .split{display:grid;gap:clamp(1.4rem,3.8vw,2.2rem);align-items:center}
@@ -293,16 +298,15 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 .bens .b-more-in p{margin-bottom:.65rem}
 
 /* ---- services: stacked on mobile, 4-col grid on desktop ---- */
-.svcs{display:grid;grid-template-columns:1fr;gap:1.2rem;margin-top:1.8rem}
-.svcs article{display:grid;grid-template-columns:5.5rem 1fr;gap:.9rem;align-items:center}
-.svcs article>img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px}
-.svcs .svc-txt{min-width:0}
-.svcs h3{font-size:1.02rem;margin-bottom:.2rem;font-weight:500;letter-spacing:.04em}
-.svcs p{color:var(--ink);font-size:.88rem;line-height:1.48;margin:0}
+.svcs{display:grid;grid-template-columns:1fr;gap:1.6rem;margin-top:1.8rem}
+.svcs article>img{width:75%;aspect-ratio:auto;object-fit:contain;border-radius:10px;margin-bottom:.7rem;margin-inline:auto}
+.svcs article{text-align:center}
+.svcs h3{font-size:1.05rem;margin-bottom:.25rem;font-weight:500;letter-spacing:.04em}
+.svcs p{color:var(--ink);font-size:.92rem;line-height:1.5;margin:0}
 @media(min-width:760px){
   .svcs{grid-template-columns:repeat(4,1fr);gap:1.5rem}
-  .svcs article{display:block;grid-template-columns:none}
-  .svcs article>img{aspect-ratio:4/5;margin-bottom:.85rem}
+  .svcs article{text-align:left}
+  .svcs article>img{aspect-ratio:4/5;margin-bottom:.85rem;width:100%;margin-inline:0}
   .svcs h3{font-size:1.12rem}
   .svcs p{font-size:1rem}
 }
@@ -353,11 +357,15 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 @media(max-width:480px){.map-frame{aspect-ratio:1/1}}
 
 /* ---- gallery ---- */
-.gallery{display:grid;grid-template-columns:1fr;gap:1rem;margin-top:1.8rem}
-.gallery figure{margin:0}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:75%;gap:1rem;
+  overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  margin-top:1.8rem;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);padding-bottom:.3rem}
+.gallery::-webkit-scrollbar{display:none}
+.gallery figure{margin:0;scroll-snap-align:center}
 .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px}
 @media(min-width:760px){
-  .gallery{grid-template-columns:1fr 1fr 1fr;gap:1.2rem;align-items:center}
+  .gallery{grid-auto-flow:row;grid-template-columns:1fr 1fr 1fr;grid-auto-columns:auto;
+    overflow:visible;margin-inline:0;padding-inline:0;gap:1.2rem;align-items:center}
   .gallery figure:nth-child(2) img{aspect-ratio:1/1}
 }
 
@@ -387,11 +395,9 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 
 /* ---- mobile refinements ---- */
 @media(max-width:899px){
-  .split .fig.r-45 img{aspect-ratio:3/4;max-height:420px;width:100%;object-position:center 20%}
-  .ba{aspect-ratio:3/4}
+  .split .fig.r-45 img{aspect-ratio:auto;width:100%;object-fit:contain}
 }
 @media(max-width:480px){
-  .ba{aspect-ratio:4/5}
   body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 }
 </style>
@@ -426,15 +432,24 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
 
     </div>
     <figure class="hero-fig">
-      <img src="img/hero-alina-full.jpg" width="768" height="1203" alt="Alina Cotta, fondatoare și hairstylist, în salonul ei din București, alături de produsele NATULIQUE" fetchpriority="high" decoding="async">
+      <img src="img/hero-alina-full.jpg" width="3464" height="5245" alt="Alina Cotta, fondatoare și hairstylist, în salonul ei din București" fetchpriority="high" decoding="async">
     </figure>
   </div>
 </section>
 
-<!-- 2 — CREDIBILITY BAND (static) -->
+<!-- 2 — CREDIBILITY BAND (infinite ticker) -->
 <section class="strip" aria-label="Repere">
-  <div class="strip-static">
-    Peste 15 ani de experiență &ensp;·&ensp; Colorare profesională fără amoniac &ensp;·&ensp; Consultanță personalizată
+  <div class="tick-wrap">
+    <div class="tick-set">
+      <span class="tick-dot">·</span><span class="tick-item">Peste 15 ani de experiență</span>
+      <span class="tick-dot">·</span><span class="tick-item">Colorare profesională fără amoniac</span>
+      <span class="tick-dot">·</span><span class="tick-item">Consultanță personalizată</span>
+    </div>
+    <div class="tick-set" aria-hidden="true">
+      <span class="tick-dot">·</span><span class="tick-item">Peste 15 ani de experiență</span>
+      <span class="tick-dot">·</span><span class="tick-item">Colorare profesională fără amoniac</span>
+      <span class="tick-dot">·</span><span class="tick-item">Consultanță personalizată</span>
+    </div>
   </div>
 </section>
 
@@ -492,23 +507,23 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
     <div class="svcs rv">
       <article>
         <img src="img/colorare-organica.jpg" width="1200" height="900" alt="Colorare organică — fără amoniac" loading="lazy" decoding="async">
-        <div class="svc-txt"><h3>Colorare organică</h3>
-        <p>Colorare permanentă fără amoniac, cu ingrediente de origine naturală și organică certificată.</p></div>
+        <h3>Colorare organică</h3>
+        <p>Colorare permanentă fără amoniac, cu ingrediente de origine naturală și organică certificată.</p>
       </article>
       <article>
         <img src="img/balayage.jpg" width="900" height="1200" alt="Balayage și nuanțare" loading="lazy" decoding="async">
-        <div class="svc-txt"><h3>Balayage și nuanțare</h3>
-        <p>Reflexii luminoase, profunzime și nuanțe care îți pun în valoare frumusețea naturală.</p></div>
+        <h3>Balayage și nuanțare</h3>
+        <p>Reflexii luminoase, profunzime și nuanțe care îți pun în valoare frumusețea naturală.</p>
       </article>
       <article>
         <img src="img/schimbare-nuanta.jpg" width="900" height="1200" alt="Schimbări de nuanță" loading="lazy" decoding="async">
-        <div class="svc-txt"><h3>Schimbări de nuanță</h3>
-        <p>Îți explicăm de la început ce este posibil și în câte etape ajungem la culoarea dorită.</p></div>
+        <h3>Schimbări de nuanță</h3>
+        <p>Îți explicăm de la început ce este posibil și în câte etape ajungem la culoarea dorită.</p>
       </article>
       <article>
         <img src="img/acoperire-fire-albe.jpg" width="755" height="1200" alt="Acoperirea firelor albe — culoare uniformă" loading="lazy" decoding="async">
-        <div class="svc-txt"><h3>Acoperirea firelor albe</h3>
-        <p>Culoare uniformă și de durată, cu o tehnică aleasă în funcție de starea părului tău.</p></div>
+        <h3>Acoperirea firelor albe</h3>
+        <p>Culoare uniformă și de durată, cu o tehnică aleasă în funcție de starea părului tău.</p>
       </article>
     </div>
     <div class="cta cta-center rv">
@@ -767,7 +782,7 @@ h3{font-size:clamp(1.22rem,1.1rem + .55vw,1.44rem);letter-spacing:-.01em;line-he
       <div class="cta">
         <a class="btn" href="https://wa.me/40752244255?text=Bun%C4%83%2C%20Alina!%20A%C8%99%20dori%20s%C4%83%20stabilim%20o%20consulta%C8%9Bie%20ini%C8%9Bial%C4%83%20gratuit%C4%83." target="_blank" rel="noopener">Solicită consultația gratuită<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></a>
       </div>
-      <p style="margin-top:.6rem;font-size:.85rem;color:rgba(240,232,218,.55)">Butonul deschide WhatsApp, unde îmi poți scrie și stabilim împreună ziua și ora consultației.</p>
+      <p style="margin-top:.6rem;font-size:.9rem;color:rgba(240,232,218,.8)">Butonul deschide WhatsApp, unde îmi poți scrie și stabilim împreună ziua și ora consultației.</p>
       <div style="margin-top:1.3rem">
         <p class="addr-l">Unde mă găsești?</p>
         <p style="margin:0;color:rgba(240,232,218,.93)"><b>Alina Cotta Beauty Lounge</b></p>
